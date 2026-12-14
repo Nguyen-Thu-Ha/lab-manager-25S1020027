@@ -29,6 +29,7 @@ def xem_dang_muon():
 
 
 def tra_thiet_bi(ma_tb, so_ngay_giu):
+    """Trả thiết bị, reset trạng thái mượn và trả về tiền phạt (nếu quá hạn)."""
     for tb in thiet_bi:
         if tb["ma"] == ma_tb:
             if tb["nguoi_muon"] is None:
