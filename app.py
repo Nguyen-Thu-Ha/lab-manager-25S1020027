@@ -29,7 +29,21 @@ def xem_dang_muon():
 
 
 def tra_thiet_bi(ma_tb, so_ngay_giu):
-    pass
+    """Trả thiết bị, reset trạng thái mượn và trả về tiền phạt (nếu quá hạn)."""
+    for tb in thiet_bi:
+        if tb["ma"] == ma_tb:
+            if tb["nguoi_muon"] is None:
+                return None
+            so_ngay_muon = tb["so_ngay"]
+            tien_phat = (
+                (so_ngay_giu - so_ngay_muon) * MUC_PHAT
+                if so_ngay_giu > so_ngay_muon
+                else 0
+            )
+            tb["nguoi_muon"] = None
+            tb["so_ngay"] = 0
+            return tien_phat
+    return None
 
 
 if __name__ == "__main__":
