@@ -8,7 +8,7 @@ thiet_bi = [
 
 
 def muon_thiet_bi(ma_tb, ma_sv, so_ngay):
-    def muon_thiet_bi(ma_tb, ma_sv, so_ngay):
+    """Lưu người mượn và số ngày mượn nếu thiết bị tồn tại và chưa được mượn."""
     for tb in thiet_bi:
         if tb["ma"] == ma_tb:
             if tb["nguoi_muon"] is not None:
@@ -17,7 +17,6 @@ def muon_thiet_bi(ma_tb, ma_sv, so_ngay):
             tb["so_ngay"] = so_ngay
             return True
     return False
-
 
 def xem_dang_muon():
     pass
