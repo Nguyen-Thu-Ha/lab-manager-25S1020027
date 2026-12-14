@@ -19,6 +19,7 @@ def muon_thiet_bi(ma_tb, ma_sv, so_ngay):
     return False
 
 def xem_dang_muon():
+    """In các thiết bị đang được mượn và trả về số lượng."""
     danh_sach_muon = [tb for tb in thiet_bi if tb["nguoi_muon"] is not None]
     for tb in danh_sach_muon:
         print(
